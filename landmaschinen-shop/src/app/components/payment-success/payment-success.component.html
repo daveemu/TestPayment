@@ -1,0 +1,30 @@
+<div class="success-page">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h1>Zahlung erfolgreich!</h1>
+    <p class="success-message">
+      Vielen Dank für Ihren Kauf. Ihre digitalen Optionen wurden aktiviert und
+      sind ab sofort über das Maschinenportal verfügbar.
+    </p>
+
+    @if (paymentIntentId()) {
+      <div class="payment-ref">
+        <span class="ref-label">Referenz:</span>
+        <code>{{ paymentIntentId() }}</code>
+      </div>
+    }
+
+    <div class="next-steps">
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li>📧 Bestätigungs-E-Mail wurde versandt</li>
+        <li>🚜 Aktivierung in der Maschinensteuerung (bis 24h)</li>
+        <li>📲 Zugang zum digitalen Portal wurde freigeschaltet</li>
+      </ul>
+    </div>
+
+    <button class="back-btn" (click)="goToShop()">
+      Zurück zum Shop
+    </button>
+  </div>
+</div>

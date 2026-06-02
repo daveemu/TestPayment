@@ -1,0 +1,90 @@
+<div class="checkout-page">
+  <div class="checkout-container">
+    <div class="checkout-header">
+      <button class="back-btn" (click)="goBack()">← Zurück zum Shop</button>
+      <h1>Kasse</h1>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h2>Bestellübersicht</h2>
+
+        <div class="order-items">
+          @for (item of cart.items(); track item.option.id) {
+            <div class="order-item">
+              <div class="order-item-icon">{{ item.option.icon }}</div>
+              <div class="order-item-info">
+                <div class="order-item-machine">{{ item.machine.name }} – {{ item.machine.category }}</div>
+                <div class="order-item-name">{{ item.option.name }}</div>
+              </div>
+              <div class="order-item-price">{{ stripe.formatPrice(item.option.price) }}</div>
+            </div>
+          }
+        </div>
+
+        <div class="order-total">
+          <div class="total-line">
+            <span>Nettobetrag</span>
+            <span>{{ stripe.formatPrice(cart.totalAmount() / 1.2) }}</span>
+          </div>
+          <div class="total-line tax">
+            <span>MwSt. 20%</span>
+            <span>{{ stripe.formatPrice(cart.totalAmount() * 0.2 / 1.2) }}</span>
+          </div>
+          <div class="total-line grand">
+            <span>Gesamtbetrag</span>
+            <strong>{{ stripe.formatPrice(cart.totalAmount()) }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Form -->
+      <div class="payment-form">
+        <h2>Zahlungsinformationen</h2>
+
+        <div class="stripe-badge">
+          <span>🔒</span>
+          <span>Sichere Zahlung via Stripe</span>
+        </div>
+
+        @if (isLoading()) {
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Zahlungsformular wird geladen...</p>
+          </div>
+        }
+
+        <div id="payment-element" [class.hidden]="isLoading()"></div>
+
+        @if (errorMessage()) {
+          <div class="error-banner">
+            <span>⚠️</span>
+            <span>{{ errorMessage() }}</span>
+          </div>
+        }
+
+        @if (!isLoading()) {
+          <div class="demo-notice">
+            <strong>Demo-Modus:</strong> Verwenden Sie Testkarte <code>4242 4242 4242 4242</code>,
+            beliebiges Ablaufdatum und CVC für einen erfolgreichen Testkauf.
+          </div>
+        }
+
+        <button
+          class="pay-btn"
+          (click)="submitPayment()"
+          [disabled]="isSubmitting() || isLoading() || !stripeReady()"
+        >
+          @if (isSubmitting()) {
+            <span class="btn-spinner"></span>
+            <span>Zahlung wird verarbeitet...</span>
+          } @else {
+            <span>🔒</span>
+            <span>{{ stripe.formatPrice(cart.totalAmount()) }} jetzt bezahlen</span>
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

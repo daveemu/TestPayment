@@ -1,0 +1,58 @@
+<div class="cart-sidebar">
+  <div class="cart-header">
+    <h2>Warenkorb</h2>
+    @if (cart.itemCount() > 0) {
+      <span class="item-count">{{ cart.itemCount() }}</span>
+    }
+  </div>
+
+  @if (cart.items().length === 0) {
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Noch keine Optionen ausgewählt.</p>
+      <p class="empty-hint">Klicken Sie auf eine digitale Option, um sie hinzuzufügen.</p>
+    </div>
+  } @else {
+    <div class="cart-items">
+      @for (item of cart.items(); track item.option.id) {
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-machine">{{ item.machine.name }}</div>
+            <div class="cart-item-option">
+              <span class="option-icon">{{ item.option.icon }}</span>
+              {{ item.option.name }}
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <div class="cart-item-price">{{ stripe.formatPrice(item.option.price) }}</div>
+            <button
+              class="remove-btn"
+              (click)="cart.removeItem(item.option.id)"
+              title="Entfernen"
+            >✕</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="cart-total">
+      <div class="total-row">
+        <span>Zwischensumme</span>
+        <span>{{ stripe.formatPrice(cart.totalAmount()) }}</span>
+      </div>
+      <div class="total-row tax-row">
+        <span>inkl. 20% MwSt.</span>
+        <span>{{ stripe.formatPrice(cart.totalAmount() * 0.2 / 1.2) }}</span>
+      </div>
+      <div class="total-row grand-total">
+        <span>Gesamt</span>
+        <strong>{{ stripe.formatPrice(cart.totalAmount()) }}</strong>
+      </div>
+    </div>
+
+    <button class="checkout-btn" (click)="goToCheckout()">
+      <span>Zur Kasse</span>
+      <span class="btn-arrow">→</span>
+    </button>
+  }
+</div>

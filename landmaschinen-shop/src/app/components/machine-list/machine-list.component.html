@@ -1,0 +1,21 @@
+<div class="page-layout">
+  <div class="main-content">
+    <header class="page-header">
+      <div class="header-logo">
+        <span class="logo-icon">🚜</span>
+        <div>
+          <h1>Digital Farming Shop</h1>
+          <p>Digitale Optionen für Ihre Landmaschinen</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="machines-grid">
+      @for (machine of machines; track machine.id) {
+        <app-machine-card [machine]="machine" />
+      }
+    </div>
+  </div>
+
+  <app-cart-sidebar class="sidebar" />
+</div>

@@ -1,0 +1,174 @@
+.machine-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  }
+}
+
+.machine-header {
+  position: relative;
+
+  .machine-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .machine-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #1a5c2e;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+}
+
+.machine-info {
+  padding: 20px 20px 12px;
+
+  .machine-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 4px;
+  }
+
+  .machine-model {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0 0 10px;
+    font-style: italic;
+  }
+
+  .machine-description {
+    font-size: 0.875rem;
+    color: #444;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.options-section {
+  padding: 12px 20px 20px;
+
+  .options-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 12px;
+  }
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid #e8e8e8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+
+  &:hover {
+    border-color: #1a5c2e;
+    background: #f5faf7;
+  }
+
+  &.selected {
+    border-color: #1a5c2e;
+    background: #edf7f0;
+
+    .option-name {
+      color: #1a5c2e;
+    }
+  }
+}
+
+.option-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 32px;
+  text-align: center;
+}
+
+.option-details {
+  flex: 1;
+  min-width: 0;
+
+  .option-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 2px;
+  }
+
+  .option-description {
+    font-size: 0.775rem;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .option-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1a5c2e;
+  }
+}
+
+.option-check {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 2px;
+
+  .check-icon {
+    background: #1a5c2e;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+  }
+
+  .add-icon {
+    background: #e8e8e8;
+    color: #666;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+}
